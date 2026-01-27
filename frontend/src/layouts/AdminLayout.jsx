@@ -22,6 +22,10 @@ const AdminLayout = () => {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const handleLogoClick = () => {
+    navigate('/admin', { replace: true });
+  };
+
   const handleLogout = async () => {
     await logout();
     navigate('/login');
@@ -51,7 +55,7 @@ const AdminLayout = () => {
     <div className="min-h-screen flex bg-secondary-50 font-sans">
       {/* Sidebar - Desktop */}
       <aside className="hidden lg:flex lg:flex-col lg:w-72 bg-secondary-900 text-white shadow-xl z-20">
-        <div className="p-6 flex items-center gap-3">
+        <div className="p-6 flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={handleLogoClick}>
           <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-900/20">
             <Truck className="w-6 h-6" />
           </div>

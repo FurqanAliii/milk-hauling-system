@@ -104,7 +104,7 @@ const HomeRedirect = () => {
   }
   
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <LandingPage />;
   }
   
   if (user.role === 'admin') {
@@ -126,8 +126,11 @@ function App() {
       )}
       
       <Routes>
+        {/* Home redirect - goes to dashboard if logged in, landing page if not */}
+        <Route path="/" element={<HomeRedirect />} />
+        
         {/* Landing Page */}
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/home" element={<LandingPage />} />
         
         {/* Auth Routes */}
         <Route path="/login" element={

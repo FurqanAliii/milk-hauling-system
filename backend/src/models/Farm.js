@@ -15,19 +15,21 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING(50),
       allowNull: false,
     },
+    // patronIds removed as it does not exist in DB schema
+    /*
     patronIds: {
       type: DataTypes.JSON,
       defaultValue: [],
       get() {
         const raw = this.getDataValue('patronIds');
         const primary = this.getDataValue('patronId');
-        // Combine primary patronId with additional patronIds
         if (Array.isArray(raw) && raw.length > 0) {
           return [...new Set([primary, ...raw])];
         }
         return primary ? [primary] : [];
       },
     },
+    */
     address: {
       type: DataTypes.TEXT,
     },
